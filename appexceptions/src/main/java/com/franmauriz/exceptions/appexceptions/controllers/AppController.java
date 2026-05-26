@@ -30,10 +30,7 @@ public class AppController {
 
     @GetMapping("/show/{id}")
     public User show(@PathVariable(name="id") Long id) {
-        User user = service.findById(id);
-        if(user == null){
-            throw new UserNotFoundException("User not found in the api");
-        }
+        User user = service.findById(id).orElseThrow(() -> new UserNotFoundException("User not found in the api"));
         return user;
     }
     

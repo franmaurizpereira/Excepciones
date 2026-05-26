@@ -2,7 +2,7 @@ package com.franmauriz.exceptions.appexceptions.services;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User findById(Long Id) {
+    public Optional<User> findById(Long Id) {
         User user = null;
         for (User u : users) {
             if (u.getId().equals(Id)){
@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService{
                 break;
             }
         }
-        return user;
+        return Optional.ofNullable(user);
     }
 
 }
