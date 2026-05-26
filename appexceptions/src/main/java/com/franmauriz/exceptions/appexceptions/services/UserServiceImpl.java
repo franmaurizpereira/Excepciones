@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User findbyId(Long Id) {
+    public User findById(Long Id) {
         User user = null;
         for (User u : users) {
             if (u.getId().equals(Id)){
