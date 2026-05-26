@@ -3,6 +3,7 @@ package com.franmauriz.exceptions.appexceptions.controllers;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.franmauriz.exceptions.appexceptions.exceptions.UserNotFoundException;
 import com.franmauriz.exceptions.appexceptions.models.domain.User;
 import com.franmauriz.exceptions.appexceptions.services.UserService;
 
@@ -29,7 +30,11 @@ public class AppController {
 
     @GetMapping("/show/{id}")
     public User show(@PathVariable(name="id") Long id) {
-        return service.findById(id);
+        User user = service.findById(id);
+        if(user == null){
+            throw new UserNotFoundException("User not found in the api");
+        }
+        return user;
     }
     
 
